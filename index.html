@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Duolex AI — a little space for big ideas." />
+    <title>Duolex AI — Your AI companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..600&display=swap" rel="stylesheet" />
+    <meta name="google-signin-client-id" content="" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="sidebar-header">
+          <button class="brand" id="brand-home" type="button" aria-label="Duolex AI home">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40">
+                <path d="M10 7h10c7.4 0 12 5.1 12 13s-4.6 13-12 13H10V7Zm6 6v14h4c3.7 0 6-2.6 6-7s-2.3-7-6-7h-4Z" fill="#263859" fill-rule="evenodd" />
+                <ellipse cx="20" cy="20" rx="17.5" ry="6.4" transform="rotate(-35 20 20)" fill="none" stroke="#52b7dc" stroke-width="2.4" />
+                <circle cx="32.7" cy="9.2" r="2.1" fill="#b9a839" />
+              </svg>
+            </span>
+            <span class="brand-name">Duolex <span>AI</span></span>
+          </button>
+          <div class="sidebar-actions">
+            <button class="icon-btn" id="search-toggle" aria-label="Search chats">
+              <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4 4" /></svg>
+            </button>
+            <button class="icon-btn collapse-sidebar" id="collapse-sidebar" aria-label="Collapse sidebar">
+              <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5" /><path d="M9 4v16" /></svg>
+            </button>
+            <button class="icon-btn sidebar-toggle" id="close-sidebar" aria-label="Close sidebar">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="new-chat" id="new-chat">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+          <span>New chat</span><kbd>⌘ K</kbd>
+        </button>
+
+        <label class="sidebar-search" id="sidebar-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4 4" /></svg>
+          <input id="chat-search" type="search" placeholder="Search your chats" aria-label="Search your chats" />
+          <button class="clear-search" id="clear-search" type="button" aria-label="Close search">×</button>
+        </label>
+
+        <div class="nav-group">
+          <button class="nav-item" data-action="Library" title="Library">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5" /><rect x="14" y="4" width="6" height="6" rx="1.5" /><rect x="4" y="14" width="6" height="6" rx="1.5" /><rect x="14" y="14" width="6" height="6" rx="1.5" /></svg>
+            <span>Library</span>
+          </button>
+          <button class="nav-item" data-action="Images" title="Images">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><circle cx="9" cy="9" r="1.5" /><path d="m5 17 4-4 3 3 3-5 4 6" /></svg>
+            <span>Images</span>
+          </button>
+          <button class="nav-item" data-action="Scheduled" title="Scheduled">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3 2" /></svg>
+            <span>Scheduled</span>
+          </button>
+          <button class="nav-item" data-action="Customize" title="Customize">
+            <svg viewBox="0 0 24 24"><path d="M12 3.5 19 7.5v9L12 20.5l-7-4v-9l7-4Z" /><circle cx="12" cy="12" r="3" /></svg>
+            <span>Customize</span>
+          </button>
+          <button class="nav-item" id="nav-more" data-action="More" title="More">
+            <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></svg>
+            <span>More</span>
+          </button>
+        </div>
+
+        <div class="notebooks">
+          <p class="section-label">Notebooks</p>
+          <button class="notebook-button" id="new-notebook" title="New notebook">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+            <span>New notebook</span>
+          </button>
+        </div>
+
+        <div class="recent">
+          <div class="recent-title">
+            <p class="section-label">All</p>
+            <button class="icon-btn more-btn" id="filter-chats" aria-label="Filter chats" title="Filter chats">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.1v5.4l-3.6 1.8v-7.2L4 5Z" /></svg>
+            </button>
+          </div>
+          <div class="recent-list">
+            <button class="recent-item"><span>Ideas for a weekend trip</span></button>
+            <button class="recent-item"><span>Make my mornings better</span></button>
+            <button class="recent-item"><span>Notes on creative writing</span></button>
+            <button class="recent-item"><span>Quick vegetarian lunches</span></button>
+            <button class="recent-item"><span>Learn something new</span></button>
+          </div>
+          <p class="empty-search" id="empty-search" hidden>No matching chats</p>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="profile" id="profile">
+            <span class="avatar">S</span>
+            <span class="profile-copy"><strong>Sankalpa</strong><small>Personal account</small></span>
+          </button>
+          <button class="settings-button" id="settings" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" /><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3H3.7a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 1 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z" /></svg>
+          </button>
+        </div>
+      </aside>
+
+      <div class="scrim" id="scrim"></div>
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-btn open-sidebar" id="open-sidebar" aria-label="Open sidebar">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+          <button class="model-picker" id="model-picker">Duolex <span>2.0</span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg></button>
+          <div class="top-actions">
+            <button class="share" id="share"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13" /></svg><span>Share</span></button>
+            <button class="icon-btn" id="options" aria-label="More options">•••</button>
+          </div>
+        </header>
+
+        <section class="conversation" id="conversation" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <div class="welcome-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40">
+                <path d="M10 7h10c7.4 0 12 5.1 12 13s-4.6 13-12 13H10V7Zm6 6v14h4c3.7 0 6-2.6 6-7s-2.3-7-6-7h-4Z" fill="#263859" fill-rule="evenodd" />
+                <ellipse cx="20" cy="20" rx="17.5" ry="6.4" transform="rotate(-35 20 20)" fill="none" stroke="#52b7dc" stroke-width="2.4" />
+                <circle cx="32.7" cy="9.2" r="2.1" fill="#b9a839" />
+              </svg>
+            </div>
+            <p class="eyebrow">A little space for big ideas</p>
+            <h1>Good morning,<br /><span>Sankalpa</span><b>.</b></h1>
+            <p class="subtitle">What would you like to explore today?</p>
+            <div class="suggestions" aria-label="Suggested prompts">
+              <button class="suggestion" data-prompt="Help me plan a refreshing weekend getaway">
+                <span class="suggestion-icon lavender"><svg viewBox="0 0 24 24"><path d="M3 19h18L14.2 7.8a1.4 1.4 0 0 0-2.4 0L3 19Z" /><path d="m10 14 2 2 4-5" /></svg></span>
+                <span class="suggestion-copy"><strong>Plan a little escape</strong><small>Find a fresh weekend adventure</small></span><span class="arrow">↗</span>
+              </button>
+              <button class="suggestion" data-prompt="Give me a few creative ideas to start my day">
+                <span class="suggestion-icon peach"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.2 14.5A6 6 0 1 1 15.8 14.5c-.9.7-1.3 1.5-1.3 2.5h-5c0-1-.4-1.8-1.3-2.5Z" /><path d="M12 2v1" /></svg></span>
+                <span class="suggestion-copy"><strong>Get your ideas flowing</strong><small>A spark for a brighter morning</small></span><span class="arrow">↗</span>
+              </button>
+              <button class="suggestion" data-prompt="Suggest some simple and delicious lunch ideas">
+                <span class="suggestion-icon mint"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 3c1.7 2.4 2.2 5.1 1.5 8S11.4 16.4 8 19m-2.5-11.5c2.8-.2 5.3.8 7.5 3" /></svg></span>
+                <span class="suggestion-copy"><strong>Make lunch lovely</strong><small>Easy ideas for something delicious</small></span><span class="arrow">↗</span>
+              </button>
+            </div>
+          </div>
+          <div class="messages" id="messages"></div>
+        </section>
+
+        <div class="composer-area">
+          <form class="composer" id="chat-form">
+            <textarea id="prompt" rows="1" placeholder="Ask anything" aria-label="Message Duolex AI"></textarea>
+            <div class="composer-bottom">
+              <div class="composer-tools">
+                <button class="tool-btn" type="button" id="attach" aria-label="Add attachment"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
+                <button class="tool-btn tools" type="button" id="tools"><svg viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z" /><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" /></svg><span>Tools</span><span class="down">⌄</span></button>
+              </div>
+              <div class="composer-tools">
+                <button class="tool-btn" type="button" id="voice" aria-label="Use voice input"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" /></svg></button>
+                <button class="send-btn" id="send" type="submit" aria-label="Send message" disabled><svg viewBox="0 0 24 24"><path d="m5 12 14-7-4.5 14-3-5-6.5-2Z" /><path d="m11.5 14 4.5-5" /></svg></button>
+              </div>
+            </div>
+          </form>
+          <p class="disclaimer">Duolex AI can make mistakes. Check important info.</p>
+        </div>
+      </main>
+    </div>
+    <div class="auth-backdrop" id="auth-backdrop" hidden>
+      <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="auth-close" id="auth-close" type="button" aria-label="Close sign-in dialog">×</button>
+        <div class="auth-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <path d="M10 7h10c7.4 0 12 5.1 12 13s-4.6 13-12 13H10V7Zm6 6v14h4c3.7 0 6-2.6 6-7s-2.3-7-6-7h-4Z" fill="#263859" fill-rule="evenodd" />
+            <ellipse cx="20" cy="20" rx="17.5" ry="6.4" transform="rotate(-35 20 20)" fill="none" stroke="#52b7dc" stroke-width="2.4" />
+            <circle cx="32.7" cy="9.2" r="2.1" fill="#b9a839" />
+          </svg>
+        </div>
+        <p class="auth-eyebrow">Duolex AI</p>
+        <h2 id="auth-title">Sign in to your account</h2>
+        <p class="auth-subtitle">Keep your conversations and preferences in one place.</p>
+        <button class="google-sign-in" id="google-sign-in" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.5-.2-2.2H12v4.1h5.4a4.6 4.6 0 0 1-2 3v2.6h3.3c1.9-1.8 2.9-4.4 2.9-7.5Z"/>
+            <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2.1 1-3.4 1a5.8 5.8 0 0 1-5.5-4.1H3.1v2.6A10 10 0 0 0 12 22Z"/>
+            <path fill="#FBBC05" d="M6.5 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9l3.4-2.6Z"/>
+            <path fill="#EA4335" d="M12 6a5.4 5.4 0 0 1 3.8 1.5l2.9-2.8A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.9 5.5l3.4 2.6A5.8 5.8 0 0 1 12 6Z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+        <div id="google-gsi-button" hidden></div>
+        <p class="auth-note" id="auth-note">By continuing, you agree to the Duolex AI terms.</p>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
